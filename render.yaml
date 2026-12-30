@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rackpilot
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: OPERATOR_PASSWORD
+        sync: false
+      - key: EVALUATOR_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CSE_PASSWORD
+        sync: false
+      - key: AI_PASSWORD
+        sync: false
+      - key: ROBOTICS_PASSWORD
+        sync: false
